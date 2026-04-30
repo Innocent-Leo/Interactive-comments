@@ -6,6 +6,8 @@ const CommentThread = ({
   currentUser,
   onVote,
   onReply,
+  onEdit,
+  onDelete,
   isReply = false,
 }) => {
   return (
@@ -16,6 +18,8 @@ const CommentThread = ({
         onVote={onVote}
         isReply={isReply}
         onReply={onReply}
+        onEdit={onEdit}
+        onDelete={onDelete}
       />
       {comment.replies?.length > 0 && (
         <div className="space-y-4 border-l-2 border-gray-200 pl-4 sm:ml-8 sm:pl-8">
@@ -26,6 +30,8 @@ const CommentThread = ({
               currentUser={currentUser}
               onVote={onVote}
               isReply={true}
+              onEdit={onEdit}
+              onDelete={onDelete}
             />
           ))}
         </div>

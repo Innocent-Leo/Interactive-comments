@@ -7,11 +7,17 @@ const CommentCard = ({
   currentUser,
   onVote,
   onReply,
+  onDelete,
   isReply = true,
 }) => {
   const isOwnComment = comment.user.username === currentUser.username;
 
   const [showReply, setShowReply] = useState(false);
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [editText, setEditText] = useState(comment.content);
+
+  const [showDelete, setShowDelete] = useState(false);
 
   return (
     <div>
@@ -53,11 +59,17 @@ const CommentCard = ({
             <div className="hidden sm:block">
               {isOwnComment ? (
                 <div className="flex items-center gap-4">
-                  <button className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-red-400 hover:opacity-50">
+                  <button
+                    onClick={() => setShowDelete(true)}
+                    className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-red-400 hover:opacity-50"
+                  >
                     <FaTrash />
                     Delete
                   </button>
-                  <button className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-purple-800 hover:opacity-50">
+                  <button
+                    onClick={() => setIsEditing(true)}
+                    className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-purple-800 hover:opacity-50"
+                  >
                     <FaPen />
                     Edit
                   </button>
@@ -77,14 +89,35 @@ const CommentCard = ({
           </div>
 
           {/* Text */}
-          <p>
-            {isReply && "replyingTo" in comment && (
-              <span className="font-semibold text-purple-800">
-                @{comment.replyingTo}{" "}
-              </span>
-            )}
-            {comment.content}
-          </p>
+          {isEditing ? (
+            <div className="flex flex-col gap-4">
+              <textarea
+                value={editText}
+                onChange={(e) => setEditText(e.target.value)}
+                className="resize-none rounded-lg border border-gray-300 p-3 focus:ring-1 focus:ring-gray-800 focus:outline-none"
+                rows={3}
+              />
+
+              <button
+                onClick={() => {
+                  onEdit(comment.id, editText);
+                  setIsEditing(false);
+                }}
+                className="cursor-pointer self-end rounded-md bg-purple-600 px-4 py-2 text-sm font-semibold text-white uppercase hover:opacity-50"
+              >
+                update
+              </button>
+            </div>
+          ) : (
+            <p>
+              {isReply && "replyingTo" in comment && (
+                <span className="font-semibold text-purple-800">
+                  @{comment.replyingTo}{" "}
+                </span>
+              )}
+              {comment.content}
+            </p>
+          )}
 
           {/* Score and Reply button for small screens */}
           <div className="flex items-center justify-between sm:hidden">
@@ -104,11 +137,17 @@ const CommentCard = ({
             {/* Reply button for small screens */}
             {isOwnComment ? (
               <div className="flex items-center gap-4">
-                <button className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-red-400 hover:opacity-50">
+                <button
+                  onClick={() => setShowDelete(true)}
+                  className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-red-400 hover:opacity-50"
+                >
                   <FaTrash />
                   Delete
                 </button>
-                <button className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-purple-800 hover:opacity-50">
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="flex cursor-pointer items-center gap-1.5 text-sm font-bold text-purple-800 hover:opacity-50"
+                >
                   <FaPen />
                   Edit
                 </button>
@@ -139,6 +178,37 @@ const CommentCard = ({
               setShowReply(false);
             }}
           />
+        </div>
+      )}
+
+      {showDelete && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+          <div className="max-w-xs rounded-lg bg-white p-6">
+            <h2 className="text-lg font-bold text-gray-700">Delete comment</h2>
+            <p className="my-4 text-sm text-gray-500">
+              Are you sure you want to delete this comment? This will remove the
+              comment and can't be undone.
+            </p>
+
+            <div className="flex justify-between">
+              <button
+                onClick={() => setShowDelete(false)}
+                className="cursor-pointer rounded-md bg-gray-500 px-6.5 py-2.5 text-xs font-bold text-white hover:opacity-50"
+              >
+                NO, CANCEL
+              </button>
+
+              <button
+                onClick={() => {
+                  onDelete(comment.id);
+                  setShowDelete(false);
+                }}
+                className="cursor-pointer rounded-md bg-red-400 px-6.5 py-2.5 text-xs font-bold text-white hover:opacity-50"
+              >
+                YES, DELETE
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

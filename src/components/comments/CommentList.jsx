@@ -7,6 +7,8 @@ const CommentList = ({
   setComments,
   onVote,
   onReply,
+  onEdit,
+  onDelete,
 }) => {
   return (
     <div className="flex max-w-2xl flex-col gap-4">
@@ -19,6 +21,8 @@ const CommentList = ({
           onVote={onVote}
           isReply={false}
           onReply={onReply}
+          onEdit={onEdit}
+          onDelete={onDelete}
         />
       ))}
     </div>

@@ -53,6 +53,28 @@ const CommentSection = () => {
     );
   };
 
+  const handleEdit = (id, newContent) => {
+    setComments((prev) =>
+      updateComments(prev, id, (comment) => ({
+        ...comment,
+        content: newContent,
+      })),
+    );
+  };
+
+  const handleDelete = (id) => {
+    const deleteComment = (comments) => {
+      return comments
+        .filter((comment) => comment.id !== id)
+        .map((comment) => ({
+          ...comment,
+          replies: deleteComment(comment.replies || []),
+        }));
+    };
+
+    setComments((prev) => deleteComment(prev));
+  };
+
   return (
     <div className="space-y-4">
       <CommentList
@@ -61,6 +83,8 @@ const CommentSection = () => {
         setComments={setComments}
         onVote={handleVote}
         onReply={handleReply}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
       />
       <AddCommentForm />
     </div>
