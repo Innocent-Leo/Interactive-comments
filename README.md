@@ -1,16 +1,124 @@
-# React + Vite
+# Interactive Comments
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-featured, modern commenting system built with React that supports nested replies, voting, editing, and deletion. Perfect for discussions, feedback sections, and community interactions.
 
-Currently, two official plugins are available:
+## Screenshot
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![](./src/assets/images/image.png)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Nested Comments & Replies** — Create unlimited levels of threaded discussions
+- **Vote System** — Upvote and downvote comments with a persistent score tracker
+- **Edit Comments** — Modify your own comments with inline editing
+- **Delete Comments** — Remove your own comments and entire reply threads
+- **Reply Mentions** — Auto-mention the user you're replying to
+- **Responsive Design** — Optimized for mobile, tablet, and desktop screens
+- **Auto-focus Replies** — Reply textarea automatically focuses for better UX
+- **User Authentication** — Distinguish between current user and other commenters
+- **Real-time Updates** — Instant state management with React hooks
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** — Modern UI library with hooks
+- **Vite** — Lightning-fast build tool with HMR
+- **Tailwind CSS** — Utility-first styling framework
+- **React Icons** — Beautiful icon library
+- **ESLint & Prettier** — Code quality and formatting
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js (v16+)
+- npm or yarn
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repo-url>
+cd interactive-comments
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+The app will open at `http://localhost:5173` with hot module reloading enabled.
+
+## Key Components
+
+### CommentSection
+
+Manages all state for comments and provides handlers for voting, replying, editing, and deletion with recursive comment traversal.
+
+### CommentThread
+
+Recursively renders comments and their replies in a threaded format with visual indentation using left border styling.
+
+### CommentCard
+
+Displays individual comments with action buttons (vote, reply, edit, delete) and adapts to mobile/desktop layouts.
+
+### AddCommentForm
+
+Reusable form component for both top-level comments and nested replies with auto-focus support.
+
+## Available Scripts
+
+```bash
+# Development server with hot reload
+npm run dev
+
+# Production build
+npm run build
+
+# Preview production build
+npm run preview
+
+# Run ESLint
+npm run lint
+```
+
+## Customization
+
+### Adding More Features
+
+- Modify `src/data.js` to seed different comments
+- Update `src/components/comments/` for layout changes
+- Adjust Tailwind classes in component JSX for styling
+
+### Styling
+
+The project uses Tailwind CSS with a purple/pink color scheme. Customize colors by editing the `tailwind.config.js` or modifying class names directly in components.
+
+## Known Features
+
+- Comments can be edited and deleted only by their author
+- Replies maintain reference to the parent comment via `parentId`
+- Nested replies automatically get `@username` mentions
+- Mobile layout switches to compact scoring at breakpoints
+
+## Dependencies
+
+- `react@^19.2.0` — UI library
+- `react-dom@^19.2.0` — DOM rendering
+- `tailwindcss@^4.2.0` — Styling
+- `@tailwindcss/vite@^4.2.0` — Vite integration
+- `react-icons@^5.5.0` — Icon components
+
+## Contributing
+
+Feel free to fork, modify, and improve! Some ideas for enhancement:
+
+- Add real backend API integration
+- Implement user authentication
+- Persist data to localStorage or database
+- Add comment filtering/sorting
+
+---
+
+Built with ❤️ using React + Vite
