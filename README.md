@@ -8,23 +8,23 @@ A full-featured, modern commenting system built with React that supports nested 
 
 ## Features
 
-- **Nested Comments & Replies** — Create unlimited levels of threaded discussions
-- **Vote System** — Upvote and downvote comments with a persistent score tracker
-- **Edit Comments** — Modify your own comments with inline editing
-- **Delete Comments** — Remove your own comments and entire reply threads
-- **Reply Mentions** — Auto-mention the user you're replying to
-- **Responsive Design** — Optimized for mobile, tablet, and desktop screens
-- **Auto-focus Replies** — Reply textarea automatically focuses for better UX
-- **User Authentication** — Distinguish between current user and other commenters
-- **Real-time Updates** — Instant state management with React hooks
+- **Nested Comments & Replies** - Create unlimited levels of threaded discussions
+- **Vote System** - Upvote and downvote comments with a persistent score tracker
+- **Edit Comments** - Modify your own comments with inline editing
+- **Delete Comments** - Remove your own comments and entire reply threads
+- **Reply Mentions** - Auto-mention the user you're replying to
+- **Responsive Design** - Optimized for mobile, tablet, and desktop screens
+- **Auto-focus Replies** - Reply textarea automatically focuses for better UX
+- **User Authentication** - Distinguish between current user and other commenters
+- **Real-time Updates** - Instant state management with React hooks
 
 ## Tech Stack
 
-- **React** — Modern UI library with hooks
-- **Vite** — Lightning-fast build tool with HMR
-- **Tailwind CSS** — Utility-first styling framework
-- **React Icons** — Beautiful icon library
-- **ESLint & Prettier** — Code quality and formatting
+- **React** - Modern UI library with hooks
+- **Vite** - Lightning-fast build tool with HMR
+- **Tailwind CSS** - Utility-first styling framework
+- **React Icons** - Beautiful icon library
+- **ESLint & Prettier** - Code quality and formatting
 
 ## Quick Start
 
@@ -104,11 +104,11 @@ The project uses Tailwind CSS with a purple/pink color scheme. Customize colors 
 
 ## Dependencies
 
-- `react@^19.2.0` — UI library
-- `react-dom@^19.2.0` — DOM rendering
-- `tailwindcss@^4.2.0` — Styling
-- `@tailwindcss/vite@^4.2.0` — Vite integration
-- `react-icons@^5.5.0` — Icon components
+- `react@^19.2.0` - UI library
+- `react-dom@^19.2.0` - DOM rendering
+- `tailwindcss@^4.2.0` - Styling
+- `@tailwindcss/vite@^4.2.0` - Vite integration
+- `react-icons@^5.5.0` - Icon components
 
 ## Contributing
 
