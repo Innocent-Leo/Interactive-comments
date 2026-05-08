@@ -39,7 +39,7 @@ const CommentSection = () => {
       updateComments(prev, parentId, (comment) => ({
         ...comment,
         replies: [
-          ...comment.replies,
+          ...(comment.replies || []),
           {
             id: Date.now(),
             content,
@@ -47,10 +47,25 @@ const CommentSection = () => {
             score: 0,
             replyingTo,
             user: currentUser,
+            replies: [],
           },
         ],
       })),
     );
+  };
+
+  const handleAddComment = (content) => {
+    setComments((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        content,
+        createdAt: "just now",
+        score: 0,
+        user: currentUser,
+        replies: [],
+      },
+    ]);
   };
 
   const handleEdit = (id, newContent) => {
@@ -86,7 +101,7 @@ const CommentSection = () => {
         onEdit={handleEdit}
         onDelete={handleDelete}
       />
-      <AddCommentForm />
+      <AddCommentForm onSubmit={handleAddComment} />
     </div>
   );
 };

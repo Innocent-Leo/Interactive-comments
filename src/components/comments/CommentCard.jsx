@@ -4,10 +4,12 @@ import AddCommentForm from "../form/AddCommentForm";
 
 const CommentCard = ({
   comment,
+  parentId,
   currentUser,
   onVote,
   onReply,
   onDelete,
+  onEdit,
   isReply = true,
 }) => {
   const isOwnComment = comment.user.username === currentUser.username;
@@ -172,9 +174,9 @@ const CommentCard = ({
           <AddCommentForm
             key={comment.id}
             title="reply"
-            initialValue={`@${comment.user.username} `}
+            autoFocus={true}
             onSubmit={(content) => {
-              onReply(comment.id, content, comment.user.username);
+              onReply(parentId || comment.id, content, comment.user.username);
               setShowReply(false);
             }}
           />

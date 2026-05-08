@@ -1,7 +1,12 @@
 import React, { useState } from "react";
 import { data } from "../../data";
 
-const AddCommentForm = ({ title = "send", onSubmit, initialValue = "" }) => {
+const AddCommentForm = ({
+  title = "send",
+  onSubmit = () => {},
+  initialValue = "",
+  autoFocus = false,
+}) => {
   const [content, setContent] = useState(initialValue || "");
 
   const handleSubmit = (e) => {
@@ -18,6 +23,7 @@ const AddCommentForm = ({ title = "send", onSubmit, initialValue = "" }) => {
         {/* For Small Screens */}
         <div className="flex flex-col gap-4 sm:hidden">
           <textarea
+            autoFocus={autoFocus}
             className="w-full resize-none rounded-lg border border-gray-300 p-3 focus:ring-1 focus:ring-gray-800 focus:outline-none"
             rows="2"
             placeholder="Add a comment..."
@@ -50,7 +56,8 @@ const AddCommentForm = ({ title = "send", onSubmit, initialValue = "" }) => {
           />
 
           <textarea
-            className="w-full resize-none rounded-lg border border-gray-300 p-3 focus:ring-1 focus:ring-gray-800 focus:outline-none"
+            autoFocus={autoFocus}
+            className="w-full resize-none rounded-lg border border-gray-300 p-3 focus:ring-1 focus:ring-purple-800 focus:outline-none"
             rows="2"
             placeholder="Add a comment..."
             value={content}
@@ -61,11 +68,7 @@ const AddCommentForm = ({ title = "send", onSubmit, initialValue = "" }) => {
           <div>
             <button
               type="submit"
-              onClick={() => {
-                setReplyText("");
-                setShowReply(false);
-              }}
-              className="cursor-pointer rounded-md bg-purple-600 px-6 py-2 text-sm font-semibold text-white uppercase hover:opacity-50"
+              className="cursor-pointer rounded-md bg-purple-800 px-6 py-2 text-sm font-semibold text-white uppercase hover:opacity-50"
             >
               {title}
             </button>

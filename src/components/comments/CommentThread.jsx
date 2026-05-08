@@ -3,6 +3,7 @@ import CommentCard from "./CommentCard";
 
 const CommentThread = ({
   comment,
+  parentId = null,
   currentUser,
   onVote,
   onReply,
@@ -14,6 +15,7 @@ const CommentThread = ({
     <>
       <CommentCard
         comment={comment}
+        parentId={parentId}
         currentUser={currentUser}
         onVote={onVote}
         isReply={isReply}
@@ -30,6 +32,7 @@ const CommentThread = ({
               currentUser={currentUser}
               onVote={onVote}
               isReply={true}
+              onReply={onReply}
               onEdit={onEdit}
               onDelete={onDelete}
             />
